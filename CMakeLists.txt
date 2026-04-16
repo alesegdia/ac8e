@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.16)
+project(ac8e LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(SDL2 REQUIRED CONFIG)
+find_package(ftxui REQUIRED CONFIG)
+
+file(GLOB SOURCES "src/*.cpp")
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL ${CMAKE_SOURCE_DIR}/bin)
+
+add_executable(ac8e ${SOURCES})
+target_include_directories(ac8e PRIVATE src)
+target_link_libraries(ac8e PRIVATE
+    SDL2::SDL2
+    SDL2::SDL2main
+    ftxui::screen
+    ftxui::dom
+    ftxui::component
+)
